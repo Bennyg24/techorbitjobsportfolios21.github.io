@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Prompt Engineer Portfolio - Janet Cook</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Montserrat:wght@700&display=swap" rel-stylesheet>
+    <style>
+        /* --- AI Prompt Engineer Design: Futuristic, Teal/Orange, Precision --- */
+        :root {
+            --pe-primary: #008080; /* Deep Teal */
+            --pe-accent: #FF8C00; /* Dark Orange */
+            --pe-background: #F0F5F9;
+            --pe-dark: #1E3A8A; /* Dark Blue */
+            --pe-text: #333;
+            --pe-shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        body {
+            font-family: 'Space Mono', monospace;
+            line-height: 1.6;
+            color: var(--pe-dark);
+            background: var(--pe-background);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+        a { text-decoration: none; color: var(--pe-accent); transition: color 0.3s; }
+        .section { padding: 80px 0; }
+
+        /* --- Header/Profile Area --- */
+        .pe-header {
+            background: var(--pe-dark);
+            color: white;
+            padding: 40px 0;
+            border-bottom: 5px solid var(--pe-primary);
+        }
+
+        .pe-profile-area {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        
+        .pe-left-panel {
+            flex-shrink: 0;
+            width: 250px;
+            text-align: center;
+            border-right: 1px solid rgba(255, 255, 255, 0.2);
+            padding-right: 40px;
+        }
+
+        .pe-profile-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid var(--pe-accent);
+            object-fit: cover;
+            box-shadow: 0 0 15px rgba(255, 140, 0, 0.5);
+            margin-bottom: 15px;
+        }
+
+        .pe-contact-details {
+            font-size: 0.9em;
+            text-align: left;
+            margin-top: 15px;
+            padding-top: 15px;
+        }
+        .pe-contact-details p { margin: 5px 0; color: var(--pe-accent); }
+
+        .pe-main-content { flex-grow: 1; }
+
+        #dynamicGreeting {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3em;
+            color: var(--pe-accent);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .pe-header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 3.2em;
+            margin: 0 0 10px;
+            font-weight: 900;
+        }
+        .pe-header h2 {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.4em;
+            color: var(--pe-primary);
+            margin-bottom: 20px;
+        }
+
+        /* --- Project Grid Styles --- */
+        .pe-projects-section {
+             background: white;
+             padding-top: 0;
+             padding-bottom: 60px;
+        }
+        .pe-project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+        .pe-project-card {
+            background: var(--pe-card-bg);
+            border-radius: 8px;
+            box-shadow: 0 5px 15px var(--pe-shadow);
+            overflow: hidden;
+            text-align: left;
+        }
+        .pe-project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--pe-primary);
+        }
+        .pe-project-content { padding: 20px; }
+        .pe-project-content h4 { color: var(--pe-dark); margin-top: 0; font-size: 1.4em; }
+        .pe-project-content a { font-weight: 700; color: var(--pe-primary); }
+
+
+        /* --- Skills and Competencies --- */
+        .pe-section-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5em;
+            color: var(--pe-dark);
+            margin-bottom: 50px;
+        }
+        
+        .pe-skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+        .pe-skill-card {
+            background: white;
+            padding: 25px;
+            border-left: 5px solid var(--pe-primary);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .pe-skill-card h4 { color: var(--pe-dark); margin-top: 0; }
+        .pe-skill-card p { font-size: 0.9em; }
+
+        /* --- Call to Action (CTA) --- */
+        .pe-cta-section {
+            background: var(--pe-primary);
+            padding: 70px 0;
+            text-align: center;
+            color: white;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+        }
+        .pe-cta-btn {
+            display: inline-block;
+            background: var(--pe-accent);
+            color: var(--pe-dark);
+            padding: 18px 50px;
+            border-radius: 4px;
+            font-weight: 900;
+            font-size: 1.3em;
+            text-transform: uppercase;
+            box-shadow: 0 5px 20px var(--pe-accent);
+            transition: all 0.3s ease;
+        }
+        .pe-cta-btn:hover { background: white; color: var(--pe-dark); transform: scale(1.05); }
+
+        @media (max-width: 768px) {
+            .pe-profile-area { flex-direction: column; text-align: center; }
+            .pe-left-panel { width: 100%; padding-right: 0; border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.2); padding-bottom: 20px; }
+            .pe-contact-details { text-align: center; }
+            .pe-main-content { padding-top: 20px; }
+            .pe-header h1 { font-size: 2.5em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="pe-header">
+        <div class="container">
+            <div class="pe-profile-area">
+                <div class="pe-left-panel">
+                    <img src="https://techorbitjobs.com/wp-content/uploads/2025/10/testimonial-2.webp" alt="Janet Cook Profile" class="pe-profile-img">
+                    <div class="pe-contact-details">
+                        <p><strong>Location:</strong> Manchester, UK</p>
+                        <p><strong>Email:</strong> janet.cook@example.com</p>
+                        <p><strong>LinkedIn:</strong> [Your LinkedIn URL]</p>
+                        <p><strong>Research:</strong> [Link to Prompt Studies]</p>
+                    </div>
+                </div>
+
+                <div class="pe-main-content">
+                    <div id="dynamicGreeting"></div>
+                    <h1>JANET COOK</h1>
+                    <h2>AI PROMPT ENGINEER | LLM OPTIMIZATION</h2>
+                    <p>
+                        I am a specialized AI Prompt Engineer focused on maximizing the performance, reliability, and safety of Large Language Models (LLMs). My expertise includes zero-shot, few-shot, Chain-of-Thought (CoT) prompting techniques, and translating business goals into highly effective AI interactions for product development and automation.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="skills" class="section">
+        <div class="container">
+            <h2 class="pe-section-title">TECHNICAL SKILLS & CORE COMPETENCIES</h2>
+            <div class="pe-skills-grid">
+                <div class="pe-skill-card">
+                    <h4>Prompt Engineering</h4>
+                    <p>CoT, Tree-of-Thought, ReAct, Prompt Chaining, Token Management, API interaction (OpenAI/Anthropic).</p>
+                </div>
+                <div class="pe-skill-card">
+                    <h4>LLM Evaluation & Testing</h4>
+                    <p>Metric design (toxicity, accuracy, latency), adversarial testing, RAG system evaluation.</p>
+                </div>
+                <div class="pe-skill-card">
+                    <h4>Programming & Integration</h4>
+                    <p>Python, LangChain, Semantic Kernels, building prompt pipelines, data formatting (JSON/XML).</p>
+                </div>
+                <div class="pe-skill-card">
+                    <h4>AI Strategy</h4>
+                    <p>Use case discovery, ethical AI guidelines, prompt library management, cost optimization.</p>
+                </div>
+            </div>
+
+            <h2 class="pe-section-title">FEATURED PROMPT OPTIMIZATION PROJECTS</h2>
+            <div class="pe-project-grid">
+                <div class="pe-project-card">
+                    <img src="project1.png" alt="Prompt Chaining Architecture Diagram">
+                    <div class="pe-project-content">
+                        <h4>Automated Content Generation Pipeline</h4>
+                        <p>Developed a complex CoT (Chain-of-Thought) prompt chaining pipeline to generate factual, long-form articles, reducing hallucination rate by 15%.</p>
+                        <a href="[Link to Prompt Structure]">View Prompt Structure</a>
+                    </div>
+                </div>
+                <div class="pe-project-card">
+                    <img src="project2.png" alt="LLM Performance Metric Dashboard">
+                    <div class="pe-project-content">
+                        <h4>Adversarial Prompt Testing & Guardrails</h4>
+                        <p>Designed and executed adversarial tests to identify and mitigate prompt injection vulnerabilities in a public-facing chatbot API.</p>
+                        <a href="[Link to Security Report]">View Security Report</a>
+                    </div>
+                </div>
+                <div class="pe-project-card">
+                    <img src="project3.png" alt="RAG System Evaluation Chart">
+                    <div class="pe-project-content">
+                        <h4>RAG System Query Optimization</h4>
+                        <p>Tuned retrieval prompts for a Retrieval-Augmented Generation (RAG) system, resulting in a 20% improvement in contextual accuracy.</p>
+                        <a href="[Link to Evaluation Metrics]">View Metrics</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="pe-cta-section">
+        <div class="container">
+            <h3>READY TO UNLOCK MAX VALUE FROM YOUR AI?</h3>
+            <a href="[Link to Contact/Project Inquiry]" class="pe-cta-btn">HIRE THE PROMPT EXPERT</a>
+        </div>
+    </section>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const greetingElement = document.getElementById('dynamicGreeting');
+            const date = new Date();
+            const hour = date.getHours();
+            let greeting;
+            if (hour < 12) { greeting = 'Good morning!'; } 
+            else if (hour < 18) { greeting = 'Good afternoon!'; } 
+            else { greeting = 'Good evening!'; }
+            if (greetingElement) { greetingElement.textContent = greeting + ' Welcome to my portfolio,'; }
+        });
+    </script>
+</body>
+</html>
